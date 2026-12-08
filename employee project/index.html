@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PERFORMHUB // Apex Performance Telemetry</title>
+    <meta name="description" content="Next-generation human velocity and talent telemetry platform inspired by motorsport performance engineering.">
+
+    <!-- Fonts: Syne, Plus Jakarta Sans, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Syne', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        lime: {
+                            DEFAULT: '#CCFF00',
+                            400: '#CCFF00',
+                            500: '#b8e600',
+                        },
+                        charcoal: {
+                            950: '#07090C',
+                            900: '#0C0F14',
+                            800: '#141820',
+                            700: '#1D232E',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Animation & Motion: Lenis Smooth Scroll, GSAP, Vanilla-Tilt, Canvas Confetti, Chart.js, Lucide -->
+    <script src="https://unpkg.com/lenis@1.1.9/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Project Stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-[#07090C] text-white selection:bg-[#CCFF00] selection:text-black telemetry-grid">
+
+    <!-- Ambient Glowing Orbs -->
+    <div class="ambient-glow ambient-glow-1"></div>
+    <div class="ambient-glow ambient-glow-2"></div>
+
+    <!-- ========================================================================== -->
+    <!-- FULL-SCREEN OVERSIZED NAVIGATION MENU                                      -->
+    <!-- ========================================================================== -->
+    <div id="fullscreen-nav" class="fullscreen-nav">
+        <div class="flex items-center justify-between border-b border-white/10 pb-6">
+            <div class="flex items-center gap-3">
+                <span class="w-3 h-3 rounded-full bg-[#CCFF00] shadow-[0_0_15px_#CCFF00]"></span>
+                <span class="font-display font-black text-xl tracking-wider text-white">PERFORMHUB // TELEMETRY</span>
+            </div>
+            <button id="menu-close-btn" class="p-3 rounded-full bg-white/5 hover:bg-white/10 text-white hover:text-[#CCFF00] transition">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <nav class="flex flex-col gap-2 my-auto">
+            <a href="#" class="nav-huge-link" data-target-view="landing">
+                <span class="index-num">01 //</span>
+                <span>PUBLIC OVERVIEW</span>
+            </a>
+            <a href="#" class="nav-huge-link" data-target-view="dashboard">
+                <span class="index-num">02 //</span>
+                <span>COCKPIT DASHBOARD</span>
+            </a>
+            <a href="#" class="nav-huge-link" data-target-view="appraisal">
+                <span class="index-num">03 //</span>
+                <span>TALENT APPRAISALS</span>
+            </a>
+            <a href="#features" class="nav-huge-link" onclick="document.getElementById('fullscreen-nav').classList.remove('active');">
+                <span class="index-num">04 //</span>
+                <span>VELOCITY ENGINE</span>
+            </a>
+        </nav>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-white/10 text-xs text-slate-400 font-mono">
+            <span>MOTORSPORT-INSPIRED HUMAN METRICS • 2026 EDITION</span>
+            <div class="flex items-center gap-6">
+                <span>PRESS ESC TO CLOSE</span>
+                <span class="text-[#CCFF00]">SYSTEM STATUS: NOMINAL</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================================== -->
+    <!-- TOP STICKY NAVIGATION BAR                                                  -->
+    <!-- ========================================================================== -->
+    <header class="sticky top-0 z-50 backdrop-blur-2xl bg-[#07090C]/80 border-b border-white/10 h-20 flex items-center justify-between px-6 lg:px-12">
+        <div class="flex items-center gap-8">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('landing')">
+                <div class="w-10 h-10 rounded-xl bg-[#CCFF00] flex items-center justify-center text-black font-display font-black text-xl shadow-[0_0_20px_rgba(204,255,0,0.4)]">
+                    P
+                </div>
+                <div>
+                    <span class="font-display font-black text-lg tracking-wider text-white">PERFORM<span class="text-[#CCFF00]">HUB</span></span>
+                    <span class="block text-[9px] font-mono uppercase tracking-widest text-[#CCFF00]">LN4 // TELEMETRY</span>
+                </div>
+            </div>
+
+            <!-- View Switcher Pills -->
+            <div class="hidden md:flex items-center p-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono">
+                <button onclick="switchView('landing')" data-view="landing" class="view-toggle-btn px-4 py-1.5 rounded-full transition font-bold bg-[#CCFF00] text-black">
+                    01 PUBLIC
+                </button>
+                <button onclick="switchView('dashboard')" data-view="dashboard" class="view-toggle-btn px-4 py-1.5 rounded-full transition font-bold text-white hover:text-[#CCFF00]">
+                    02 COCKPIT
+                </button>
+                <button onclick="switchView('appraisal')" data-view="appraisal" class="view-toggle-btn px-4 py-1.5 rounded-full transition font-bold text-white hover:text-[#CCFF00]">
+                    03 APPRAISALS
+                </button>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <button onclick="switchView('dashboard')" class="hidden sm:inline-flex btn-lime text-xs">
+                <span>Launch Platform</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </button>
+
+            <button id="menu-toggle-btn" class="p-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-white hover:text-[#CCFF00] transition flex items-center gap-2">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+                <span class="text-xs font-mono uppercase font-bold hidden sm:inline">Index</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ========================================================================== -->
+    <!-- MAIN CONTENT CONTAINER                                                     -->
+    <!-- ========================================================================== -->
+    <main class="relative z-10 flex-1">
+
+        <!-- ====================================================================== -->
+        <!-- VIEW 01: BOLD PUBLIC LANDING PAGE (Lando Norris Aesthetic)             -->
+        <!-- ====================================================================== -->
+        <section id="view-landing" class="space-y-32 pb-32">
+            <!-- Hero Section with Oversized Kinetic Headline & Photography -->
+            <div class="max-w-7xl mx-auto px-6 pt-16 lg:pt-24">
+                <div class="space-y-6 max-w-5xl">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#CCFF00]/10 border border-[#CCFF00]/30 text-[#CCFF00] text-xs font-mono font-bold uppercase tracking-widest shadow-[0_0_20px_rgba(204,255,0,0.15)]">
+                        <span class="w-2 h-2 rounded-full bg-[#CCFF00] animate-ping"></span>
+                        <span>TALENT TELEMETRY // Q3 REVIEW CYCLE ACTIVE</span>
+                    </div>
+
+                    <h1 class="hero-kinetic-title font-display font-black text-5xl sm:text-7xl lg:text-8xl tracking-tight leading-[0.92] uppercase text-white">
+                        PEAK HUMAN <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#CCFF00] via-[#a3e635] to-white">VELOCITY.</span>
+                    </h1>
+
+                    <p class="hero-subtext text-lg sm:text-xl text-slate-400 font-normal max-w-2xl leading-relaxed">
+                        Engineered for organizations demanding relentless calibration. Real-time 360° telemetry, torque feedback, and predictive competency intelligence.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-4">
+                        <button onclick="switchView('dashboard')" class="btn-lime text-sm">
+                            <span>Open Admin Cockpit</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="switchView('appraisal', 1)" class="btn-outline text-sm">
+                            <i data-lucide="play" class="w-4 h-4 text-[#CCFF00]"></i>
+                            <span>Inspect Talent Telemetry</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dramatic Talent Photography Bento Grid -->
+                <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Photo Card 1: Senior Engineering Lead -->
+                    <div class="apex-card p-6 flex flex-col justify-between min-h-[420px] relative group overflow-hidden" data-tilt>
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#07090C] via-transparent to-transparent z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Sarah Johnson" class="absolute inset-0 w-full h-full object-cover grayscale contrast-125 group-hover:scale-105 transition-transform duration-700">
+                        <div class="relative z-20 flex justify-between items-start">
+                            <span class="lime-badge">SCORE 4.5 // TOP 5%</span>
+                            <span class="font-mono text-xs text-white/70">#01 ENG</span>
+                        </div>
+                        <div class="relative z-20 space-y-1">
+                            <p class="font-display font-black text-2xl text-white">Sarah Johnson</p>
+                            <p class="text-xs font-mono text-[#CCFF00]">SENIOR ARCHITECTURE ENGINEER</p>
+                            <div class="pt-3 flex items-center justify-between text-xs font-mono border-t border-white/20">
+                                <span>360° PEER RATING</span>
+                                <span class="text-[#CCFF00] font-bold">94% EFFICIENCY</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Center Telemetry Matrix Card -->
+                    <div class="apex-card p-8 flex flex-col justify-between bg-gradient-to-b from-[#141820] to-[#0C0F14] border border-[#CCFF00]/30 min-h-[420px]" data-tilt>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-xs uppercase text-[#CCFF00]">REAL-TIME REVIEWS</span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#CCFF00] shadow-[0_0_12px_#CCFF00]"></span>
+                            </div>
+                            <h3 class="font-display font-extrabold text-3xl text-white">16 ACTIVE EVALUATIONS</h3>
+                            <p class="text-xs text-slate-400">Quarterly talent telemetry updated every 30 seconds across engineering, sales, and product design.</p>
+                        </div>
+
+                        <div class="space-y-3 py-6 border-y border-white/10 font-mono text-xs">
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">ORGANIZATION AVERAGE</span>
+                                <span class="text-[#CCFF00] font-bold">4.38 / 5.0</span>
+                            </div>
+                            <div class="telemetry-bar">
+                                <div class="telemetry-bar-fill" style="width: 87%"></div>
+                            </div>
+                            <div class="flex justify-between text-[11px] text-slate-400">
+                                <span>CALIBRATION CYCLE</span>
+                                <span class="text-white">STAGE 03 / 04</span>
+                            </div>
+                        </div>
+
+                        <button onclick="switchView('dashboard')" class="btn-lime w-full justify-center text-xs">
+                            Launch Live Cockpit
+                        </button>
+                    </div>
+
+                    <!-- Photo Card 2: Tech Lead -->
+                    <div class="apex-card p-6 flex flex-col justify-between min-h-[420px] relative group overflow-hidden" data-tilt>
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#07090C] via-transparent to-transparent z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80" alt="Michael Chen" class="absolute inset-0 w-full h-full object-cover grayscale contrast-125 group-hover:scale-105 transition-transform duration-700">
+                        <div class="relative z-20 flex justify-between items-start">
+                            <span class="lime-badge">SCORE 4.8 // APEX LEAD</span>
+                            <span class="font-mono text-xs text-white/70">#02 TECH</span>
+                        </div>
+                        <div class="relative z-20 space-y-1">
+                            <p class="font-display font-black text-2xl text-white">Michael Chen</p>
+                            <p class="text-xs font-mono text-[#CCFF00]">TECH LEAD & PRINCIPAL</p>
+                            <div class="pt-3 flex items-center justify-between text-xs font-mono border-t border-white/20">
+                                <span>LEADERSHIP INDEX</span>
+                                <span class="text-[#CCFF00] font-bold">98% OPTIMAL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kinetic Marquee Ticker -->
+            <div class="border-y border-white/10 bg-[#0C0F14] py-4 overflow-hidden">
+                <div class="hero-marquee-track font-display font-black text-2xl sm:text-3xl text-white/30 uppercase tracking-wider">
+                    <span>• TELEMETRY FOR TALENT</span>
+                    <span class="text-[#CCFF00]">• REAL-TIME CALIBRATION</span>
+                    <span>• 360° TORQUE FEEDBACK</span>
+                    <span class="text-[#CCFF00]">• ZERO PERFORMANCE DRIFT</span>
+                    <span>• MOTORSPORT-GRADE HUMAN METRICS</span>
+                    <span>• TELEMETRY FOR TALENT</span>
+                    <span class="text-[#CCFF00]">• REAL-TIME CALIBRATION</span>
+                    <span>• 360° TORQUE FEEDBACK</span>
+                </div>
+            </div>
+
+            <!-- Feature Breakdown Section -->
+            <div class="max-w-7xl mx-auto px-6 space-y-12" id="features">
+                <div class="max-w-2xl">
+                    <span class="font-mono text-xs text-[#CCFF00] uppercase font-bold tracking-widest">// THE ENGINE</span>
+                    <h2 class="font-display font-black text-4xl sm:text-5xl text-white uppercase mt-2">
+                        BUILT FOR MAXIMUM APEX SPEED.
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="apex-card p-8 space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-[#CCFF00]/10 border border-[#CCFF00]/30 flex items-center justify-center text-[#CCFF00]">
+                            <i data-lucide="gauge" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white">01 // Live Competency Telemetry</h3>
+                        <p class="text-sm text-slate-400">Measure communication, leadership, and technical prowess with 6-axis radar diagrams and multi-quarter trajectory tracking.</p>
+                    </div>
+
+                    <div class="apex-card p-8 space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-[#CCFF00]/10 border border-[#CCFF00]/30 flex items-center justify-center text-[#CCFF00]">
+                            <i data-lucide="repeat" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white">02 // 360° Torque Feedback</h3>
+                        <p class="text-sm text-slate-400">Stream anonymous peer, upward, and self-assessments in real-time. Unfiltered insights eliminate appraisal blindspots.</p>
+                    </div>
+
+                    <div class="apex-card p-8 space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-[#CCFF00]/10 border border-[#CCFF00]/30 flex items-center justify-center text-[#CCFF00]">
+                            <i data-lucide="zap" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white">03 // Instant Appraisal Calibration</h3>
+                        <p class="text-sm text-slate-400">Managers review, calibrate, and sign off evaluations in one fluid gesture with celebratory feedback loops and audit logs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================================== -->
+        <!-- VIEW 02: ADMIN DASHBOARD (Cockpit Overview)                            -->
+        <!-- ====================================================================== -->
+        <section id="view-dashboard" class="hidden max-w-7xl mx-auto px-6 py-12 space-y-8">
+            <!-- Cockpit Header -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#CCFF00] shadow-[0_0_10px_#CCFF00]"></span>
+                        <span class="font-mono text-xs uppercase font-bold text-[#CCFF00]">EXECUTIVE COCKPIT // Q3 2026</span>
+                    </div>
+                    <h2 class="font-display font-black text-3xl sm:text-4xl text-white uppercase">
+                        ORGANIZATIONAL TELEMETRY
+                    </h2>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <button onclick="switchView('appraisal', 1)" class="btn-outline text-xs">
+                        <i data-lucide="user-check" class="w-4 h-4 text-[#CCFF00]"></i>
+                        <span>Individual Profile</span>
+                    </button>
+                    <button onclick="triggerConfetti(); showToast('Auto-Calibration completed across 16 employees!', 'success')" class="btn-lime text-xs">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>Calibrate All</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- KPI Telemetry Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="apex-card p-6" data-tilt>
+                    <p class="font-mono text-xs text-slate-400 uppercase">ACTIVE TALENT</p>
+                    <h3 class="font-display font-black text-4xl text-white mt-1">16</h3>
+                    <p class="text-xs text-[#CCFF00] font-mono mt-2">7 DEPARTMENTS MONITORED</p>
+                </div>
+
+                <div class="apex-card p-6" data-tilt>
+                    <p class="font-mono text-xs text-slate-400 uppercase">ORG SCORE INDEX</p>
+                    <h3 class="font-display font-black text-4xl text-[#CCFF00] mt-1">4.38 <span class="text-lg text-white font-mono">/ 5.0</span></h3>
+                    <p class="text-xs text-slate-400 font-mono mt-2">+0.14 FROM PREVIOUS CYCLE</p>
+                </div>
+
+                <div class="apex-card p-6" data-tilt>
+                    <p class="font-mono text-xs text-slate-400 uppercase">COMPLETED REVIEWS</p>
+                    <h3 class="font-display font-black text-4xl text-white mt-1">12</h3>
+                    <p class="text-xs text-[#CCFF00] font-mono mt-2">75% TARGET ACHIEVED</p>
+                </div>
+
+                <div class="apex-card p-6" data-tilt>
+                    <p class="font-mono text-xs text-slate-400 uppercase">PENDING SIGN-OFFS</p>
+                    <h3 class="font-display font-black text-4xl text-white mt-1">4</h3>
+                    <p class="text-xs text-amber-400 font-mono mt-2">REQUIRES HR ATTENTION</p>
+                </div>
+            </div>
+
+            <!-- Charts Section: Department Velocity + Review Stage Breakdown -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 apex-card p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-white">Department Competency Velocity</h3>
+                            <p class="text-xs text-slate-400 font-mono">Mean performance ratings by department</p>
+                        </div>
+                        <span class="lime-badge text-[10px]">REAL-TIME</span>
+                    </div>
+                    <div class="relative h-72 w-full">
+                        <canvas id="dashboardDeptChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="apex-card p-6 space-y-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <h3 class="font-display font-bold text-lg text-white">Appraisal Status</h3>
+                            <i data-lucide="pie-chart" class="w-4 h-4 text-[#CCFF00]"></i>
+                        </div>
+                        <p class="text-xs text-slate-400 font-mono">Q3 Review Cycle completion split</p>
+                        <div class="relative h-56 w-full flex items-center justify-center mt-3">
+                            <canvas id="dashboardStatusChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-white/10 flex justify-between text-xs font-mono text-slate-400">
+                        <span>STAGE: CALIBRATION</span>
+                        <span class="text-[#CCFF00]">4 REMAINING</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Talent Telemetry Directory -->
+            <div class="apex-card overflow-hidden">
+                <div class="p-6 border-b border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-display font-bold text-xl text-white">Talent Directory & Appraisal Matrix</h3>
+                        <p class="text-xs text-slate-400 font-mono">Click any talent row to enter their individual appraisal telemetry</p>
+                    </div>
+
+                    <div class="relative w-full md:w-72">
+                        <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input id="talent-search-input" type="text" placeholder="Search talent or role..." class="w-full pl-9 pr-4 py-2 text-xs rounded-full bg-white/5 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-[#CCFF00] transition">
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left apex-table">
+                        <thead>
+                            <tr>
+                                <th>Talent Member</th>
+                                <th>Department</th>
+                                <th>Performance Score</th>
+                                <th>Status</th>
+                                <th class="text-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="talent-table-body">
+                            <!-- Populated dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================================== -->
+        <!-- VIEW 03: EMPLOYEE APPRAISAL PAGES & CALIBRATION FLOW                   -->
+        <!-- ====================================================================== -->
+        <section id="view-appraisal" class="hidden max-w-7xl mx-auto px-6 py-12 space-y-8">
+            <!-- Navigation back -->
+            <div class="flex items-center justify-between pb-4 border-b border-white/10">
+                <button onclick="switchView('dashboard')" class="btn-outline text-xs py-2 px-4 flex items-center gap-2">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span>Back to Cockpit</span>
+                </button>
+                <span class="font-mono text-xs text-[#CCFF00]">TALENT DOSSIER // APEX TELEMETRY</span>
+            </div>
+
+            <!-- Hero Talent Dossier Card -->
+            <div class="apex-card p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-l-4 border-l-[#CCFF00]">
+                <div class="flex items-center gap-6">
+                    <img id="appraisal-emp-avatar" src="" class="w-20 h-20 rounded-2xl bg-slate-900 border-2 border-[#CCFF00] shadow-[0_0_25px_rgba(204,255,0,0.3)] object-cover">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-3">
+                            <h2 id="appraisal-emp-name" class="font-display font-black text-3xl text-white">Talent Name</h2>
+                            <span class="lime-badge text-xs">VERIFIED</span>
+                        </div>
+                        <p id="appraisal-emp-role" class="text-sm font-mono text-slate-400">Designation • Department</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-6">
+                    <div class="text-right">
+                        <span class="font-mono text-xs text-slate-400 uppercase block">Telemetry Score</span>
+                        <span id="appraisal-emp-score" class="font-display font-black text-4xl text-[#CCFF00]">4.5</span>
+                    </div>
+                    <button onclick="document.getElementById('review-form-anchor').scrollIntoView({ behavior: 'smooth' });" class="btn-lime text-xs">
+                        Calibrate Review
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2-Column Telemetry: Competency Radar + Historical OKRs -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- 6-Axis Competency Radar -->
+                <div class="apex-card p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-display font-bold text-lg text-white">6-Axis Competency Telemetry</h3>
+                        <span class="lime-badge text-[10px]">RADAR MAPPING</span>
+                    </div>
+                    <div class="relative h-72 w-full">
+                        <canvas id="appraisalRadarChart"></canvas>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 grid grid-cols-2 gap-4">
+                        <div>
+                            <span class="font-mono text-[11px] text-[#CCFF00] uppercase block mb-1">Key Strengths</span>
+                            <div id="appraisal-emp-strengths" class="flex flex-wrap gap-1.5"></div>
+                        </div>
+                        <div>
+                            <span class="font-mono text-[11px] text-amber-400 uppercase block mb-1">Growth Areas</span>
+                            <div id="appraisal-emp-growth" class="flex flex-wrap gap-1.5"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OKRs & 360 Feedback Stream -->
+                <div class="space-y-6">
+                    <div class="apex-card p-6 space-y-4">
+                        <h3 class="font-display font-bold text-lg text-white">Quarterly Goals & OKR Velocity</h3>
+                        <div id="appraisal-emp-goals" class="space-y-3">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="apex-card p-6 space-y-4">
+                        <h3 class="font-display font-bold text-lg text-white">Latest 360° Peer Feedback Quotes</h3>
+                        <div id="appraisal-feedback-stream" class="space-y-3">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Official Appraisal Calibration Submission Form -->
+            <div id="review-form-anchor" class="apex-card p-8 space-y-6 border border-[#CCFF00]/40">
+                <div class="flex items-center justify-between pb-4 border-b border-white/10">
+                    <div>
+                        <span class="font-mono text-xs text-[#CCFF00] uppercase font-bold">// MANAGER CALIBRATION</span>
+                        <h3 class="font-display font-black text-2xl text-white uppercase mt-1">Submit Official Performance Review</h3>
+                    </div>
+                    <span class="lime-badge">CYCLE Q3 2026</span>
+                </div>
+
+                <form onsubmit="submitAppraisalReview(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="font-mono text-xs text-slate-300 uppercase">Manager Rating Calibration (1.0 — 5.0)</label>
+                            <select class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white font-mono focus:outline-none focus:border-[#CCFF00]">
+                                <option value="5.0" class="bg-[#0C0F14]">5.0 — Outstanding / Apex Contributor</option>
+                                <option value="4.5" class="bg-[#0C0F14]" selected>4.5 — Exceeds Expectations</option>
+                                <option value="4.0" class="bg-[#0C0F14]">4.0 — Meets High Standards</option>
+                                <option value="3.5" class="bg-[#0C0F14]">3.5 — Solid Contribution</option>
+                                <option value="3.0" class="bg-[#0C0F14]">3.0 — Development Needed</option>
+                            </select>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="font-mono text-xs text-slate-300 uppercase">Promotion & Calibration Recommendation</label>
+                            <select class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white font-mono focus:outline-none focus:border-[#CCFF00]">
+                                <option value="maintain" class="bg-[#0C0F14]">Maintain Track / Regular Step Increase</option>
+                                <option value="fast-track" class="bg-[#0C0F14]" selected>Fast-Track Promotion to Next Level</option>
+                                <option value="mentorship" class="bg-[#0C0F14]">Assigned Executive Leadership Mentorship</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="font-mono text-xs text-slate-300 uppercase">Executive Feedback & Growth Trajectory Notes</label>
+                        <textarea rows="3" placeholder="Provide strategic observations, technical impact assessments, and leadership goals for next quarter..." class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-[#CCFF00] text-sm"></textarea>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-4 border-t border-white/10">
+                        <span class="text-xs font-mono text-slate-400">SIGNING AS ALEX MORGAN • HR DIRECTOR</span>
+                        <button type="submit" class="btn-lime text-xs">
+                            <i data-lucide="check-check" class="w-4 h-4"></i>
+                            <span>Finalize & Calibrate Appraisal</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-[#07090C] py-8 text-xs font-mono text-slate-500">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[#CCFF00]"></span>
+                <span class="text-white font-bold">PERFORMHUB</span>
+                <span>// APEX TALENT TELEMETRY</span>
+            </div>
+            <span>INSPIRED BY MOTORSPORT DATA TELEMETRY & HIGH PERFORMANCE ARCHITECTURE</span>
+        </div>
+    </footer>
+
+    <!-- Mock Data & Core App Logic -->
+    <script src="data/mock-data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

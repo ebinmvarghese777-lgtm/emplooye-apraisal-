@@ -1,0 +1,347 @@
+/* ==========================================================================
+   PERFORMHUB // APEX PERFORMANCE INTELLIGENCE
+   Visual Identity: Neon Lime (#CCFF00) + Dark Charcoal (#090B0E) + Pure White
+   Inspired by High-Performance Motorsport Telemetry & Lando Norris Branding
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+    --lime: #CCFF00;
+    --lime-glow: rgba(204, 255, 0, 0.35);
+    --lime-subtle: rgba(204, 255, 0, 0.12);
+    --charcoal-950: #07090C;
+    --charcoal-900: #0C0F14;
+    --charcoal-800: #141820;
+    --charcoal-700: #1D232E;
+    --charcoal-600: #293140;
+    --silver-text: #94A3B8;
+    --pure-white: #FFFFFF;
+
+    --font-display: 'Syne', -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Lenis Smooth Scroll base */
+html.lenis, html.lenis body {
+    height: auto;
+}
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--charcoal-950);
+    color: var(--pure-white);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Typography Classes */
+.font-display {
+    font-family: var(--font-display);
+}
+.font-mono {
+    font-family: var(--font-mono);
+}
+
+/* Ambient Electric Glows */
+.ambient-glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(140px);
+    pointer-events: none;
+    z-index: 0;
+}
+.ambient-glow-1 {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(204, 255, 0, 0.15) 0%, transparent 70%);
+    top: -100px;
+    right: -100px;
+}
+.ambient-glow-2 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, transparent 70%);
+    bottom: -150px;
+    left: -100px;
+}
+
+/* Grid overlay background */
+.telemetry-grid {
+    background-size: 40px 40px;
+    background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+/* Neon Lime Buttons */
+.btn-lime {
+    background-color: var(--lime);
+    color: #07090C;
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.85rem 1.85rem;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s var(--ease-out-expo);
+    box-shadow: 0 0 25px rgba(204, 255, 0, 0.3);
+    cursor: pointer;
+    border: none;
+}
+
+.btn-lime:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 0 45px rgba(204, 255, 0, 0.55);
+    background-color: #d9ff33;
+}
+
+.btn-lime:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* Charcoal Outline Button */
+.btn-outline {
+    background: rgba(20, 24, 32, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--pure-white);
+    font-weight: 700;
+    padding: 0.85rem 1.6rem;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.25s var(--ease-out-expo);
+    cursor: pointer;
+}
+
+.btn-outline:hover {
+    border-color: var(--lime);
+    color: var(--lime);
+    box-shadow: 0 0 20px rgba(204, 255, 0, 0.2);
+    transform: translateY(-2px);
+}
+
+/* High-Contrast Bento Cards */
+.apex-card {
+    background: rgba(12, 15, 20, 0.85);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1.5rem;
+    transition: all 0.35s var(--ease-out-expo);
+    position: relative;
+    overflow: hidden;
+}
+
+.apex-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(204, 255, 0, 0.4), transparent 60%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.2;
+    transition: opacity 0.3s ease;
+}
+
+.apex-card:hover {
+    border-color: rgba(204, 255, 0, 0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.6), 0 0 25px rgba(204, 255, 0, 0.12);
+}
+
+.apex-card:hover::before {
+    opacity: 0.8;
+}
+
+/* Neon Lime Accent Badges */
+.lime-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background: rgba(204, 255, 0, 0.12);
+    color: var(--lime);
+    border: 1px solid rgba(204, 255, 0, 0.3);
+    box-shadow: 0 0 15px rgba(204, 255, 0, 0.15);
+}
+
+/* Fullscreen Navigation Menu Overlay */
+.fullscreen-nav {
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 9, 12, 0.98);
+    backdrop-filter: blur(35px);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 3rem 4rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s var(--ease-out-expo);
+}
+
+.fullscreen-nav.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.nav-huge-link {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.4);
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    transition: all 0.3s var(--ease-out-expo);
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.nav-huge-link:hover {
+    color: var(--lime);
+    transform: translateX(25px);
+    text-shadow: 0 0 35px rgba(204, 255, 0, 0.5);
+}
+
+.nav-huge-link .index-num {
+    font-family: var(--font-mono);
+    font-size: 1.25rem;
+    color: var(--lime);
+    opacity: 0.8;
+}
+
+/* Hero Kinetic Typography */
+.hero-marquee-track {
+    display: flex;
+    white-space: nowrap;
+    gap: 2rem;
+    animation: marqueeScroll 25s linear infinite;
+}
+
+@keyframes marqueeScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* Telemetry Progress Bar */
+.telemetry-bar {
+    height: 6px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+}
+
+.telemetry-bar-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #CCFF00, #A3E635);
+    box-shadow: 0 0 12px rgba(204, 255, 0, 0.5);
+    transition: width 1.2s var(--ease-out-expo);
+}
+
+/* High-Contrast Table Styling */
+.apex-table th {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748B;
+    padding: 1.1rem 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.apex-table td {
+    padding: 1.1rem 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.apex-table tr:hover td {
+    background: rgba(204, 255, 0, 0.03);
+}
+
+/* Custom Telemetry Scrollbars */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #07090C;
+}
+::-webkit-scrollbar-thumb {
+    background: #1D232E;
+    border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--lime);
+}
+
+/* Toast Container */
+.toast-container {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.toast {
+    background: rgba(14, 18, 24, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(204, 255, 0, 0.35);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8), 0 0 20px rgba(204, 255, 0, 0.15);
+    padding: 14px 22px;
+    border-radius: 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--pure-white);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: toastSlide 0.35s var(--ease-out-expo);
+}
+
+@keyframes toastSlide {
+    from { opacity: 0; transform: translateX(50px) scale(0.95); }
+    to { opacity: 1; transform: translateX(0) scale(1); }
+}
